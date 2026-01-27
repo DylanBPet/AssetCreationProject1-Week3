@@ -14,6 +14,14 @@ public class NewMonoBehaviourScript : MonoBehaviour
     //This is just to control how fast the player moves
     public float speed;
 
+    public float jumpVelocity = 20;
+
+    private float inputX;
+    private bool jumpPressed;
+    private bool isGrounded;
+    private float facing = 1;
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -49,12 +57,23 @@ public class NewMonoBehaviourScript : MonoBehaviour
         animator.SetFloat("moveX", input.x);
         animator.SetFloat("moveY", input.y);
         //Its the same for y, except it will be input.y. The spelling is VERY IMPORTANT
+
+        //Jumping
+        if(Input.GetButtonDown("Jump"))
+        {
+            //jumpPressed = true;
+            rigidBody.AddForce(Vector2.up * jumpVelocity, ForceMode2D.Impulse);
+        }
+
+
     }
 
     private void FixedUpdate()
     {
 
         rigidBody.linearVelocity = input * speed;
+
+        
     }
 
 }
