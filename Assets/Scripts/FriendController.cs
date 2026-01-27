@@ -18,9 +18,10 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
     private float inputX;
     private bool jumpPressed;
-    private bool isGrounded;
+    public bool isGrounded;
     private float facing = 1;
 
+    public Transform groundCheckOrigin;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -58,20 +59,30 @@ public class NewMonoBehaviourScript : MonoBehaviour
         animator.SetFloat("moveY", input.y);
         //Its the same for y, except it will be input.y. The spelling is VERY IMPORTANT
 
+
+
         //Jumping
-        if(Input.GetButtonDown("Jump"))
+        if(Input.GetButtonDown("Jump") && isGrounded == true)
         {
             //jumpPressed = true;
             rigidBody.AddForce(Vector2.up * jumpVelocity, ForceMode2D.Impulse);
         }
 
+        if(groundCheckOrigin != null)
+        {
+
+                                                 //start position, rotation, how long the raycast is, layer
+            RaycastHit2D hit = Physics2D.Raycast(groundCheckOrigin.position, Vector2.down, 0.2f, -1);
+
+            isGrounded = (hit.collider != null);
+        }
 
     }
 
     private void FixedUpdate()
     {
 
-        rigidBody.linearVelocity = input * speed;
+        rigidBody.linearVelocityX = input.x * speed;
 
         
     }
